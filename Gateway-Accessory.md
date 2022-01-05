@@ -7,7 +7,7 @@ The deCONZ gateway accessory carries the following HomeKit services:
 
 Service | Description
 -- | --
-_Gateway_* | Primary service to configure (advanced) gateway settings.
+_deCONZ Gateway_* | Primary service to configure (advanced) gateway settings.
 _Stateless Programmable Switch_ | Button with _Single Press_ action.<br>This service is added, because Apple's Home app doesn't show the _Favourite_ setting on _Not Supported_ accessories.
 
 *) Note that Apple's Home app does not support custom services.
@@ -17,16 +17,17 @@ The custom _Gateway_ service carries the following HomeKit characteristics:
 
 Characteristic | RW | Description
 -- | -- | --
-_Enabled_* | rw | Expose the accessories connected to this gateway.<br>Set to _On_ to obtain an API key and expose the devices connected to the gateway.  Note that you need to unlock the gateway, unless Homebridge deCONZ is running on the same host as deCONZ.<br>Set to _Off_ to delete the API key and remove the accessories exposed by this gateway.<br>Resets to _Off_ automatically when the API key has been removed from the gateway.
-_Heartrate_* | rw | Sets the interval by which Homebridge deCONZ polls the gateway.<br>Note that polling is enabled only, when Homebridge deCONZ has a valid API key.
+_Expose_* | rw+ | Expose the accessories connected to this gateway.<br>Set to _On_ to obtain an API key and expose the devices connected to the gateway.  Note that you need to unlock the gateway, unless Homebridge deCONZ is running on the same host as deCONZ.<br>Set to _Off_ to delete the API key and remove the accessories exposed by this gateway.<br>Resets to _Off_ automatically when the API key has been removed from the gateway.
+_Heartrate_* | rw+ | Sets the interval by which Homebridge deCONZ polls the gateway.<br>Note that polling is enabled only, when Homebridge deCONZ has a valid API key.
 _Last Updated_* | r | Shows the last time Homebridge deCONZ polled the gateway.
-_Log Level_* | rw | Sets the log level for this gateway.
-_Restart_* | rw | Set to _On_ to restart the gateway.<br>Resets to _Off_ automatically, after the gateway has restarted.
-_Search_* | rw | Sey on _On_ to have the gateway search for new Zigbee devices.<br>Resets to _Off_ automatically, after 120s.
-_Transition Time_* | w | Sets the `transitiontime` for the next state updates.<br>Resets to 0.4s automatically, 500ms after the first state update.
-_Unlock_* | rw | Set to _On) to unlock the gateway, so new API clients can obtains an API key.<br>Resets to _Off_ automatically, after 60s.
+_Log Level_* | rw+ | Sets the log level for this gateway.
+_Restart_* | rw+ | Set to _On_ to restart the gateway.<br>Resets to _Off_ automatically, after the gateway has restarted.
+_Search_* | rw+ | Sey on _On_ to have the gateway search for new Zigbee devices.<br>Resets to _Off_ automatically, after 120s.
+_Transition Time_* | rw | Sets the `transitiontime` for the next state updates.<br>Resets to 0.4s automatically, 500ms after the first state update.
+_Unlock_* | rw+ | Set to _On_ to unlock the gateway, so new API clients can obtain an API key.<br>Resets to _Off_ automatically, after 60s.
 
-*) Note that Apple's Home app does not support custom services.
+*) Note that Apple's Home app does not support custom services.<br>
++) Note that, except for _Transition Time_, only the owner of the HomeKit home can write these characteristics.
 
 ## _Stateless Programmable Switch_ Service
 The _Stateless Programmable Switch_ service carries the following HomeKit characteristic:
