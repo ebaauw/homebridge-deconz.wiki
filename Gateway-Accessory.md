@@ -12,7 +12,7 @@ _Stateless Programmable Switch_ | Button with _Single Press_ action.<br>This ser
 
 *) Note that Apple's Home app does not support custom services.
 
-## _Gateway_
+## _Gateway_ Service
 The custom _Gateway_ service carries the following HomeKit characteristics:
 
 Characteristic | RW | Description
@@ -28,7 +28,7 @@ _Unlock_* | rw | Set to _On) to unlock the gateway, so new API clients can obtai
 
 *) Note that Apple's Home app does not support custom services.
 
-## _Stateless Programmable Switch_
+## _Stateless Programmable Switch_ Service
 The _Stateless Programmable Switch_ service carries the following HomeKit characteristic:
 
 Characteristic | RW | Description
