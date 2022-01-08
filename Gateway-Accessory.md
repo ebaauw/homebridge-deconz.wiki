@@ -42,7 +42,7 @@ The custom _Device Settings_ service carries the following HomeKit characteristi
 
 Characteristic | RW | Description
 -- | -- | --
-_Expose_* | rw+ | Set to _On_ to un-blacklist the device, delete the _Device Settings_ service from the Gateway accessory, and re-expose the associated accessory (with its own _Device Settings_ service).
+_Expose_* | rw+ | Set to _On_ to un-blacklist the device, delete the _Device Settings_ service from the Gateway accessory, and re-expose the associated accessory (with its own _Device Settings_ service).<br>Set to _Off_ to blacklist the device, delete the associated accessory, and add a _Device Settings_ to the Gateway accessory.
 _Resource_* | r | The (primary) resource for the device.
 
 *) Note that Apple's Home app does not support custom services.
