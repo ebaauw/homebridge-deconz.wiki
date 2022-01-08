@@ -44,3 +44,5 @@ Characteristic | RW | Description
 -- | -- | --
 _Expose_* | rw+ | Set to _On_ to un-blacklist the device, delete the _Device Settings_ service from the Gateway accessory, and re-expose the associated accessory (with its own _Device Settings_ service).
 _Resource_* | r | The (primary) resource for the device.
+
+*) Note that Apple's Home app does not support custom services.
