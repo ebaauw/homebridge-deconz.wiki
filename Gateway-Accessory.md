@@ -27,7 +27,7 @@ _Search_* | rw+ | Set to _On_ to have the gateway search for new Zigbee devices.
 _Transition Time_* | rw | Sets the `transitiontime` for the next light state updates.<br>Resets to 0.4s automatically, 500ms after the first update.
 _Unlock_* | rw+ | Set to _On_ to unlock the gateway, so new API clients can obtain an API key.<br>Resets to _Off_ automatically, after 60s.
 
-*) Note that Apple's Home app does not support custom services.<br>
+*) Note that Apple's Home app does not support custom characteristics.<br>
 +) Note that, except for _Transition Time_, only the owner of the HomeKit home can write these characteristics.
 
 ## _Stateless Programmable Switch_ Service
@@ -45,4 +45,5 @@ Characteristic | RW | Description
 _Expose_* | rw+ | Set to _On_ to un-blacklist the device, delete the _Device Settings_ service from the Gateway accessory, and re-expose the associated accessory (with its own _Device Settings_ service).<br>Set to _Off_ to blacklist the device, delete the associated accessory, and add a _Device Settings_ to the Gateway accessory.
 _Resource_* | r | The (primary) resource for the device.
 
-*) Note that Apple's Home app does not support custom services.
+*) Note that Apple's Home app does not support custom characteristics.
++) Note that, except for _Transition Time_, only the owner of the HomeKit home can write these characteristics.
