@@ -1,9 +1,9 @@
 Homebridge deCONZ exposes a HomeKit accessory for each deCONZ gateway.
-This accessory is needed by Homebridge deCONZ, and cannot be un-exposed.
+This gateway accessory is needed by Homebridge deCONZ, and cannot be un-exposed.
 It persists the gateway details, including the API key, across Homebridge restarts.
 It allows (advanced) run-time configuration of how Homebridge deCONZ handles the gateway.
 
-The deCONZ gateway accessory carries the following HomeKit services:
+The gateway accessory carries the following HomeKit services:
 
 Service | Description
 -- | --
@@ -18,7 +18,7 @@ The custom _Gateway Settings_ service carries the following HomeKit characterist
 
 Characteristic | RW | Description
 -- | -- | --
-_Expose_* | rw+ | Expose gateway devices to HomeKit.<br>Set to _On_ to obtain an API key and add an accessory for each Zigbee or virtual device on the gateway.  Note that you need to unlock the gateway, unless Homebridge deCONZ is running on the same host as deCONZ.<br>Set to _Off_ to delete the API key from the gateway and to remove the accessories for devices on the gateway.<br>Resets to _Off_ automatically when the API key has been removed from the gateway.
+_Expose_* | rw+ | Expose gateway devices to HomeKit.<br>Set to _On_ to obtain an API key and add an accessory for each Zigbee or virtual device on the gateway.  Note that you need to unlock the gateway, unless Homebridge deCONZ is running on the same host as deCONZ.<br>Set to _Off_ to delete the API key from the gateway and to delete the accessories for devices on the gateway.<br>Resets to _Off_ automatically when the API key has been removed from the gateway.
 _Heartrate_* | rw+ | Sets the interval by which Homebridge deCONZ polls the gateway.<br>Note that polling is enabled only, when Homebridge deCONZ has a valid API key.
 _Last Updated_* | r | Shows the last time Homebridge deCONZ polled the gateway.
 _Log Level_* | rw+ | Sets the log level for this gateway.
@@ -42,7 +42,7 @@ The custom _Device Settings_ service carries the following HomeKit characteristi
 
 Characteristic | RW | Description
 -- | -- | --
-_Expose_* | rw+ | Set to _On_ to un-blacklist the device, delete the _Device Settings_ service from the Gateway accessory, and re-expose the associated accessory (with its own _Device Settings_ service).<br>Set to _Off_ to blacklist the device, delete the associated accessory, and add a _Device Settings_ to the Gateway accessory.
+_Expose_* | rw+ | Set to _On_ to un-blacklist the device, delete the _Device Settings_ service from the gateway accessory, and re-expose the associated accessory (with its own _Device Settings_ service).<br>Set to _Off_ to blacklist the device, delete the associated accessory, and add a _Device Settings_ service to the gateway accessory.
 _Resource_* | r | The (primary) resource for the device.
 
 *) Note that Apple's Home app does not support custom characteristics.
