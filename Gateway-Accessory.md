@@ -48,4 +48,4 @@ _Expose_* | rw+ | Set to _On_ to un-blacklist the device, delete the _Device Set
 _Resource_* | r | The (primary) resource for the device.
 
 *) Note that Apple's Home app does not support custom characteristics.<br>
-+) Note that, except for _Transition Time_, only the owner of the HomeKit home can write these characteristics.
++) Note that only the owner of the HomeKit home can write this characteristic.
