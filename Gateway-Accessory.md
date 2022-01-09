@@ -47,5 +47,5 @@ Characteristic | RW | Description
 _Expose_* | rw+ | Set to _On_ to un-blacklist the device, delete the _Device Settings_ service from the gateway accessory, and re-expose the associated accessory (with its own _Device Settings_ service).<br>Set to _Off_ to blacklist the device, delete the associated accessory, and add a _Device Settings_ service to the gateway accessory.
 _Resource_* | r | The (primary) resource for the device.
 
-*) Note that Apple's Home app does not support custom characteristics.
+*) Note that Apple's Home app does not support custom characteristics.<br>
 +) Note that, except for _Transition Time_, only the owner of the HomeKit home can write these characteristics.
