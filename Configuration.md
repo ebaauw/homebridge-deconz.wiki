@@ -1,8 +1,8 @@
 This page provides an overview of the `config.json` parameters used by Homebridge deCONZ.
 
-### 1. Overview
+## 1. Overview
 
-#### 1.1 Common Settings
+### 1.1 Common Settings
 Typically, you only want to specify the common settings.
 
 Key | Default | Description
@@ -11,7 +11,7 @@ Key | Default | Description
 `platform` | | The name of the platform Homebridge deCONZ provides to Homebridge. <br>Mandatory, must be set to `"deCONZ"`.
 
 
-#### 1.2 Advanced Settings
+### 1.2 Advanced Settings
 The advanced settings are used to tune the behaviour of Homebridge deCONZ.
 Typically, you want to leave these at their default values.
 
@@ -26,9 +26,9 @@ Key | Default | Description
 `waitTimeResend` | `300` | The time, in milliseconds, to wait before resending a request after an `ECONNRESET` error.  Must be between `100` and `1000`.
 `waitTimeUpdate` | `20` | The time, in milliseconds, to wait for a change from HomeKit to another characteristic for the same light or group, before updating the deCONZ gateway.  Must be between `20` and `500`. <br>You might want to increase this when Homebridge deCONZ reports something like `api error 201: parameter, xy, is not modifiable. Device is set to off.`, on activating a HomeKit scene that turns a light on at a specific colour, colour temperature, and/or brightness.
 
-### 2. Examples
+## 2. Examples
 
-#### 2.1 Configuration for Gateway on Local Host
+### 2.1 Configuration for Gateway on Local Host
 The example below is a typical configuration for when Homebridge deCONZ runs on the same server as deCONZ, running on port 80.
 This is the recommended setup.
 ```json
@@ -40,7 +40,7 @@ This is the recommended setup.
   ]
 ```
 
-#### 2.2 Configuration for Gateway Discovery
+### 2.2 Configuration for Gateway Discovery
 The example below is a typical configuration automatic gateway discovery.
 ```json
   "platforms": [
