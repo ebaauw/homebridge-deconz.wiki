@@ -19,6 +19,10 @@ The custom _Gateway Settings_ service carries the following HomeKit characterist
 Characteristic | RW | Description
 -- | -- | --
 _Expose_* | rw+ | Expose gateway devices to HomeKit.<br>Set to _On_ to obtain an API key and add an accessory for each Zigbee or virtual device on the gateway.  Note that you need to unlock the gateway, unless Homebridge deCONZ is running on the same host as deCONZ.<br>Set to _Off_ to delete the API key from the gateway and to delete the accessories for devices on the gateway.<br>Resets to _Off_ automatically when the API key has been removed from the gateway.
+_Expose Groups_* | rw+ | Expose groups on the gateway to HomeKit.
+_Expose Lights_* | rw+ | Expose lights devices on the gateway to HomeKit.
+_Expose Schedules_* | rw+ | Expose schedules on the gateway to HomeKit.
+_Expose Sensors_* | rw+ | Expose sensors devices on the gateway to HomeKit.
 _Heartrate_* | rw+ | Sets the interval by which Homebridge deCONZ polls the gateway.<br>Note that polling is enabled only, when Homebridge deCONZ has a valid API key.
 _Last Updated_* | r | Shows the last time Homebridge deCONZ polled the gateway.
 _Log Level_* | rw+ | Sets the log level for this gateway.
