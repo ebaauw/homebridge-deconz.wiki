@@ -9,7 +9,7 @@ Service | Description
 -- | --
 _Gateway Settings_* | Primary service for the gateway settings.
 _Stateless Programmable Switch_ | Button with _Single Press_ action.<br>This service is added, because Apple's Home app doesn't show the _Favourite_ setting on _Not Supported_ accessories.
-_Device Settings_* | A service per device type, _Groups_, _Lights_, _Sensors_, _Schedules_, to expose devices of the type.<br>A service per blacklisted device to re-expose the device.
+_Device Settings_* | A service per blacklisted device to re-expose the device.
 
 *) Note that Apple's Home app does not support custom services.
 
