@@ -20,10 +20,11 @@ Key | Default | Description
 `forceHttp` | `false` | Connect to the Phoscon discovery portal and to the NPM registry over plain `http` instead of over `https`.
 `noResponse` | `false` | Report unreachable lights as _No Response_ in HomeKit.
 `parallelRequests` | `10` | The number of asynchronous requests Homebridge deCONZ sends in parallel to a deCONZ gateway.  Must be between `1` and `30`.  You might want to decrease this if Homebridge deCONZ reports `ECONNRESET` errors. <br>The default is `10`.
-`timeout` | `5` | The timeout in seconds to wait for a response from a deCONZ gateway (or the Phoscon discovery portal or UPnP discovery).  Must be between `5` and `30`. <br>You might want to increase this if Homebridge deCONZ reports `ETIMEDOUT` or `ESOCKETTIMEDOUT` errors.
+`timeout` | `5` | The time, in seconds, to wait for a response from a deCONZ gateway (or the Phoscon discovery portal or UPnP discovery).  Must be between `5` and `30`. <br>You might want to increase this if Homebridge deCONZ reports `ETIMEDOUT` or `ESOCKETTIMEDOUT` errors.
 `waitTimePut` | `50` | The time, in milliseconds, to wait after sending a PUT request to a light, before sending the next PUT request.
 `waitTimePutGroup` | `1000` | The time, in milliseconds, to wait after sending a PUT request to a group, before sending the next PUT request.
 `waitTimeResend` | `300` | The time, in milliseconds, to wait before resending a request after an `ECONNRESET` error.  Must be between `100` and `1000`.
+`waitTimeReset` | 500 | The time, in milliseconds, to wait before resetting a characteristic value.  Must be between 10 and 2000.
 `waitTimeUpdate` | `20` | The time, in milliseconds, to wait for a change from HomeKit to another characteristic for the same light or group, before updating the deCONZ gateway.  Must be between `20` and `500`. <br>You might want to increase this when Homebridge deCONZ reports something like `api error 201: parameter, xy, is not modifiable. Device is set to off.`, on activating a HomeKit scene that turns a light on at a specific colour, colour temperature, and/or brightness.
 
 ## 2. Examples
