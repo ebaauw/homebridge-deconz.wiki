@@ -8,7 +8,7 @@ The gateway accessory carries the following HomeKit services:
 Service | Description
 -- | --
 _Gateway Settings_* | Primary service for the gateway settings.
-_Stateless Programmable Switch_ | Button with _Single Press_ action.<br>This service is added, because Apple's Home app doesn't show the _Favourite_ setting on _Not Supported_ accessories.
+_Stateless Programmable Switch_ | Button with _Single Press_, _Double Press_ and _Long Press_ actions.<br>This service is added, because Apple's Home app doesn't show the _Favourite_ setting on _Not Supported_ accessories.
 _Device Settings_* | A service per blacklisted device to re-expose the device.
 
 *) Note that Apple's Home app does not support custom services.
@@ -48,7 +48,7 @@ The custom _Device Settings_ service carries the following HomeKit characteristi
 Characteristic | RW | Description
 -- | -- | --
 _Expose_* | rw+ | Set to _On_ to un-blacklist the device, delete the _Device Settings_ service from the gateway accessory, and re-expose the associated accessory (with its own _Device Settings_ service).<br>Set to _Off_ to blacklist the device, delete the associated accessory, and add a _Device Settings_ service to the gateway accessory.
-_Resource_* | r | The resources for the device.
+_Resource_* | r | The REST API resource(s) for the device.
 
 *) Note that Apple's Home app does not support custom characteristics.<br>
 +) Note that only the owner of the HomeKit home can write this characteristic.
