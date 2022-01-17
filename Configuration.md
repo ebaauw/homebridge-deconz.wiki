@@ -25,7 +25,7 @@ Key | Default | Description
 `waitTimePutGroup` | `1000` | The time, in milliseconds, to wait after sending a PUT request to a group, before sending the next PUT request.
 `waitTimeResend` | `300` | The time, in milliseconds, to wait before resending a request after an `ECONNRESET` error.  Must be between `100` and `1000`.
 `waitTimeReset` | `500` | The time, in milliseconds, to wait before resetting a characteristic value.  Must be between 10 and 2000.
-`waitTimeUpdate` | `20` | The time, in milliseconds, to wait for a change from HomeKit to another characteristic for the same light or group, before updating the deCONZ gateway.  Must be between `20` and `500`. <br>You might want to increase this when Homebridge deCONZ reports something like `api error 201: parameter, xy, is not modifiable. Device is set to off.`, on activating a HomeKit scene that turns a light on at a specific colour, colour temperature, and/or brightness.
+`waitTimeUpdate` | `100` | The time, in milliseconds, to wait for a change from HomeKit to another characteristic for the same light or group, before updating the deCONZ gateway.  Must be between `20` and `500`. <br>You might want to increase this when Homebridge deCONZ reports something like `api error 201: parameter, xy, is not modifiable. Device is set to off.`, on activating a HomeKit scene that turns a light on at a specific colour, colour temperature, and/or brightness.
 
 ## 2. Examples
 
