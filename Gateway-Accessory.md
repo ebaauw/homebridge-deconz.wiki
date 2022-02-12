@@ -40,7 +40,7 @@ The _Stateless Programmable Switch_ service carries the following HomeKit charac
 
 Characteristic | RW | Description
 -- | -- | --
-_Programmable Switch Event_ | w | Fires a _Single Press_ once a minute, a _Double Press_ once an hour, and a _Long Press_ once a day.
+_Programmable Switch Event_ | | Fires a _Single Press_ once a minute, a _Double Press_ once an hour, and a _Long Press_ once a day.
 
 ## _Device Settings_ Service
 The custom _Device Settings_ service carries the following HomeKit characteristics:
