@@ -1,13 +1,13 @@
-Homebridge deCONZ comes bundled with the `deconz` command-line utility to interact with deCONZ API from the command line.
+Homebridge deCONZ includes the `deconz` command-line utility to interact with deCONZ API from the command line.
 It's used for troubleshooting or for advanced configuration (e.g. creating rules or resource links on the gateway).
-It can be included in shell scripts, as a backup to re-create your bridge/gateway configuration (see e.g. [ph.sh](https://github.com/ebaauw/ph.sh)).
+It can be included in shell scripts, as a backup to re-create your gateway configuration (see e.g. [ph.sh](https://github.com/ebaauw/ph.sh)).
 
 ## Initial Setup
-When Homebridge Hue was installed through the Homebridge UI, or through `sudo npm -g i homebridge-hue`, `npm` should have installed `deconz`.
+When Homebridge deCONZ was installed through the Homebridge UI, or through `sudo npm -g i homebridge-deconz`, `npm` should have installed `deconz`.
 If not, you might need to run `npx deconz`.
 
-By default, `deconz` tries to connect to deCONZ running at port 80 of the local host.
-If you're not running deCONZ locally, `deconz` will report an error, and you'll need to specify to `deconz` where to find the API server.
+By default, `deconz` tries to connect to the deCONZ gateway running at port 80 of the local host.
+If you're not running deCONZ locally, `deconz` will report an error, and you'll need to specify to `deconz` where to find the gateway.
 ```
 $ deconz config
 deconz: localhost: request 1: GET /config
@@ -48,7 +48,7 @@ $ deconz discover
   }
 }
 ```
-In the above example, it finds two deCONZ gateways at 192.x.x.103 and at 192.x.x.105.
+In the above example, it finds two deCONZ gateways: at 192.x.x.103 and at 192.x.x.105.
 Both are running at (default) port 80.
 
 ### Specifying a Remote Gateway
@@ -69,7 +69,7 @@ $ deconz -H 192.x.x.105 config
   "swversion": "2.17.1"
 }
 ```
-Note that `config` does an unauthenticated request to get the basic configuration of the bridge or gateway.
+Note that `config` does an unauthenticated request to get the basic configuration of the gateway.
 This info is also returned by `deconz discover`, checking that the discovered gateway is indeed reachable.
 
 Alternatively, you can set the `DECONZ_HOST` environment variable, so you don't have to specify `-H` with each call:
@@ -101,7 +101,8 @@ deconz getApiKey: request 1: POST / {"devicetype":"deconz#macmini"}
 deconz getApiKey: error: request 1: api error 101: link button not pressed
 ```
 
-That didn't work, as the gateway wants confirmation that it's OK to give out a new API key.
+That didn't work.
+Since `deconz` is running from another host, the gateway wants confirmation that it's OK to give out a new API key.
 This is done through Phoscon: in the _Advanced_ tab under the _Gateway Settings_, press _Authenticate app_.
 Do so, and issue another `deconz getApiKey`:
 ```
