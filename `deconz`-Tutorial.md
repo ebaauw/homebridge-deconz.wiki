@@ -1,4 +1,4 @@
-Homebridge deCONZ comes bundled with the `deconz` command-line utility to interacts with deCONZ API from the command line.
+Homebridge deCONZ comes bundled with the `deconz` command-line utility to interact with deCONZ API from the command line.
 It's used for troubleshooting or for advanced configuration (e.g. creating rules or resource links on the gateway).
 It can be included in shell scripts, as a backup to re-create your bridge/gateway configuration (see e.g. [ph.sh](https://github.com/ebaauw/ph.sh)).
 
