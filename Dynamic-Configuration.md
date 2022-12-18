@@ -1,11 +1,14 @@
 Homebridge deCONZ can be configured at run-time.
 For this, Homebridge deCONZ provides configuration API.
 This is a REST API, that, for security reasons, is accessible only from the server running Homebridge.
-Eventually, Homebridge deCONZ will use the [Homebridge Plugin Custom UI Utils](https://github.com/homebridge/plugin-ui-utils) to provide a configuration user interface.
-For now, you can use any REST client, like _Postman_, or even `curl` to configure Homebridge deCONZ.
+
+Eventually, Homebridge deCONZ will use the [Homebridge Plugin Custom UI Utils](https://github.com/homebridge/plugin-ui-utils) to provide a configuration user interface, using the configuration API.
+
+For now, you need to use a REST API client, like [Postman](https://www.postman.com/downloads/), to configure Homebridge deCONZ.
+In the examples below, I use `curl`, with the `json` utility included with `homebridge-lib` to format the output for legibility.
 
 ## Configuration API
-The configuration API of Homebridge deCONZ listens to `http://127.0.0.1:`_uiPort_`/`.
+The configuration API of Homebridge deCONZ responds to local `http` requests to a random port.
 On startup, Homebridge deCONZ issues a log message with this port:
 ```
 [deCONZ] ui server: listening on http://127.0.0.1:52523/
@@ -25,6 +28,17 @@ End Point | Method | Path
 [Get Accessory Info](#get-accessory-info) | `GET` | `/gateways/`_GatewayID_`/accessories/`_AccessoryID_
 [Update Accessory Settings](#update-accessory-settings) | `PUT` | `/gateways/`_GatewayID_`/accessories/`_AccessoryID_ `/settings`
 
+_GatewayID_ is the `id` of the gateway, as returned by [List Gateways](#list-gateways).
+Homebridge deCONZ exposes this as the _Serial Number_ of the _Gateway_ accessory.
+This is the `bridgeid` reported by the deCONZ API.
+Typically, this is the Zigbee mac address of the RaspBee or Conbee.
+
+_DeviceID_ is the `id` of the device, as returned by [List Gateways](#list-gateways).
+For Zigbee devices, this is the Zigbee mac address, reported by the deCONZ API under `uniqueid` of the corresponding `/lights` and/or `/sensors` resources.
+For virtual devices, this is the Zigbee mac address of the RaspBee or ConBee, suffixed by the resource type and resource ID, e.g. `-S1` for `/sensors/1` or `-G0` for `/groups/0`.
+
+_AccessoryID_ is the `id` of the device corresponding to the accessory, as returned by [List Accessories](#list-accessories).
+Homebridge deCONZ exposes this as the _Serial Number_ of the accessory.
 
 ## Ping
 Check whether the configuration API can be reached.
@@ -33,16 +47,25 @@ If it can be reached, the API responds with `"pong"`.
 
 ### Example
 ```
-$ curl http://127.0.0.1:52523/ping
+$ curl -s http://127.0.0.1:61167/ping  | json
 "pong"
 ```
 
 ## List Gateways
 List the deCONZ gateways known to Homebridge deCONZ.
 
+The API responds with a map of gateways by host.
+Each value is another map, with the following info:
+
+Key | Type | Description
+-- | -- | --
+`config` | object | The response of the deCONZ API to an unauthenticated GET of `/config`.
+`host` | string | The hostname or hostname and port of the gateway.
+`id` | string | The ID of the gateway.<br>Homebridge deCONZ exposes this as the _Serial Number_ of the _Gateway_ accessory.
+
 ### Example
 ```
-$ curl http://127.0.0.1:52523/gateways | json
+$ curl -s http://127.0.0.1:61167/gateways  | json
 {
   "pi5": {
     "config": {
@@ -65,17 +88,238 @@ $ curl http://127.0.0.1:52523/gateways | json
 ```
 
 ## Get Gateway Info
+List the details and current run-time settings of a gateway.
+
+The API responds with a map with the following info:
+
+Key | Type | Description
+-- | -- | --
+`manufacturer ` | string | The manufacturer of the deCONZ gateway, i.e. `dresden elektronik`.<br>Homebridge deCONZ exposes this as the _Manufacturer_ of the _Gateway_ accessory.
+`model` | string | The model of the gateway and coordinator device.<br>Homebridge deCONZ exposes this as the _Model_ of the _Gateway_ accessory.
+`host` | string | The hostname or hostname and port of the deCONZ gateway.
+`id` | string | The ID of the gateway.<br>Homebridge deCONZ exposes this as the _Serial Number_ of the _Gateway_ accessory.
+`settings` | object | The run-time settings for the gateway.
+
+Homebridge deCONZ provides the following run-time settings per deCONZ gateway:
+Key | Type | Default | Description
+-- | -- | -- | --
+`autoExpose` | object | | Automatically create accessories for new devices on the gateway.<br>Alternatively, new devices can be exposed manually through [Update Device Settings](#update-device-settings).  Automatically exposed accessories can be un-exposed through [Update Accessory Settings](#update-accessory-settings) and [Update Device Settings](#update-device-settings).
+`autoExpose.groups` | boolean | `false` | Automatically expose new Zigbee groups, exposed as a `/groups` resource.
+`autoExpose.lights` | boolean | `true` | Automatically expose new Zigbee devices, exposed as a `/lights` resource (and, optionally, additional `/lights` and `/sensors` resources.
+`autoExpose.schedules` | boolean | `false` | Automatically expose new schedules, exposed as a `/schedules` resource.<br>_Not yet implemented._
+`autoExpose.sensors` | boolean | `true` | Automatically expose new Zigbee or virtual devices, exposed as a `/sensors` resource (and, optionally, additional `/sensors` resources).
+`expose` | boolean | `true` | Expose gateway.<br>When set, Homebridge deCONZ connects to the gateway, tries to obtain an API key, and, on success, exposes devices according to the `autoExpose` settings.<br>When cleared, Homebridge deCONZ un-exposes all accessories corresponding to devices on the gateway, resets all settings to their defaults, deletes the API key, and disconnects from the gateway.
+`heartrate` | integer | `30` | Rate, in seconds, at which Homebridge deCONZ polls the deCONZ gateway.<br>Between `1` and `60`.
+`logLevel` | integer | `2` | Log level for the _Gateway_ accessory.<br>See [Log Messages](https://github.com/ebaauw/homebridge-lib/wiki/Log-Messages) for details.
+`periodicEvents` | boolean | `true` | Issue periodic button events on the _Stateless Programmable Switch_ service of the _Gateway_ accessory.
+`restart` | boolean | `false` | Tell the gateway to shutdown.  Typically, it will be restarted when configured to run as service.
+`search` | boolean | `false` | Tell the gateway to search for new devices.  Depending on the `autoExpose` settings, these might be exposed automatically.<br>Resets after 120 seconds.
+`unlock` | boolean | `false` | Tell the gateway to accept requests for an API key from new API clients.<br>Resets after 60 seconds.
+
+### Example
+```
+$ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7  | json
+{
+  "id": "00212EFFFF03D4A7",
+  "manufacturer": "dresden elektronik",
+  "model": "deCONZ / ConBee II",
+  "name": "pi5",
+  "settings": {
+    "autoExpose": {
+      "groups": false,
+      "lights": true,
+      "schedules": false,
+      "sensors": true
+    },
+    "expose": true,
+    "heartrate": 30,
+    "logLevel": 1,
+    "periodicEvents": true,
+    "restart": false,
+    "search": false,
+    "unlock": false
+  }
+}
+```
 
 ## Update Gateway Settings
+Update the run-time settings for the gateway.
+
+See [Get Gateway Info](#get-gateway-info) for the available settings.
+Multiple settings can be specified in the body; settings not specified are unmodified.
+The API responds with a map of changed settings.
+Invalid settings and values cause warning messages in the Homebridge log, but are otherwise ignored.
+
+### Example
+```
+$ curl -s -X PUT --json '{"logLevel": 1}' http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/settings  | json
+{
+  "logLevel": 1
+}
+```
 
 ## List Devices
+List the supported Zigbee and virtual devices on a gateway.
+
+### Example
+```
+$ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices  | json
+{
+  "001788010B1CFF75": {
+    "manufacturer": "Signify Netherlands B.V.",
+    "model": "LCA006",
+    "name": "Hue Gamut-C",
+    "resources": [
+      "/lights/6"
+    ],
+    "settings": {
+      "expose": true
+    },
+    "type": "lights",
+    "zigbee": true
+  },
+  "001788010BD108D7": {
+    "manufacturer": "Signify Netherlands B.V.",
+    "model": "SML004",
+    "name": "Hue outdoor motion sensor 2022",
+    "resources": [
+      "/sensors/49",
+      "/sensors/50",
+      "/sensors/51"
+    ],
+    "settings": {
+      "expose": true
+    },
+    "type": "sensors",
+    "zigbee": true
+  },
+  "00212EFFFF03D4A7-G0": {
+    "manufacturer": "dresden elektronik",
+    "model": "LightGroup",
+    "name": "All",
+    "resources": [
+      "/groups/0"
+    ],
+    "settings": {
+      "expose": false
+    },
+    "type": "groups",
+    "zigbee": false
+  },
+  "00212EFFFF03D4A7-S1": {
+    "manufacturer": "dresden elektronik",
+    "model": "Daylight",
+    "name": "Daylight",
+    "resources": [
+      "/sensors/1"
+    ],
+    "settings": {
+      "expose": true
+    },
+    "type": "sensors",
+    "zigbee": false
+  }
+}
+```
 
 ## Get Device Info
+List the details and current run-time settings of a device.
+
+### Example
+```
+$ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices/001788010BD108D7  | json
+{
+  "id": "001788010BD108D7",
+  "manufacturer": "Signify Netherlands B.V.",
+  "model": "SML004",
+  "name": "Hue outdoor motion sensor 2022",
+  "resources": [
+    "/sensors/49",
+    "/sensors/50",
+    "/sensors/51"
+  ],
+  "settings": {
+    "expose": true
+  },
+  "type": "sensors",
+  "zigbee": true
+}
+```
 
 ## Update Device Settings
 
 ## List Accessories
 
+### Example
+```
+$ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/accessories  | json
+{
+  "001788010B1CFF75": {
+    "manufacturer": "Signify Netherlands B.V.",
+    "model": "LCA006",
+    "name": "Hue Gamut-C",
+    "resources": [
+      "/lights/6"
+    ],
+    "type": "lights",
+    "zigbee": true
+  },
+  "001788010BD108D7": {
+    "manufacturer": "Signify Netherlands B.V.",
+    "model": "SML004",
+    "name": "Hue outdoor motion sensor 2022",
+    "resources": [
+      "/sensors/49",
+      "/sensors/50",
+      "/sensors/51"
+    ],
+    "type": "sensors",
+    "zigbee": true
+  },
+  "00212EFFFF03D4A7-S1": {
+    "manufacturer": "dresden elektronik",
+    "model": "Daylight",
+    "name": "Daylight",
+    "resources": [
+      "/sensors/1"
+    ],
+    "type": "sensors",
+    "zigbee": false
+  }
+}
+```
 ## Get Accessory Info
 
+### Example
+```
+$ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/accessories/001788010BD108D7  | json
+{
+  "id": "001788010BD108D7",
+  "manufacturer": "Signify Netherlands B.V.",
+  "model": "SML004",
+  "name": "Hue outdoor motion sensor 2022",
+  "resources": [
+    "/sensors/49",
+    "/sensors/50",
+    "/sensors/51"
+  ],
+  "settings": {
+    "expose": true,
+    "logLevel": 1,
+    "lowBatteryThreshold": 20,
+    "offset": 0
+  },
+  "type": "sensors",
+  "zigbee": true
+}
+```
+
 ## Update Accessory Settings
+
+### Example
+```
+$ curl -s -X PUT --json '{"logLevel": 1}' http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/accessories/001788010BD108D7/settings  | json
+{
+  "logLevel": 1
+}
+```
