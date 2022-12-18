@@ -109,6 +109,7 @@ Key | Type | Default | Description
 `autoExpose.lights` | boolean | `true` | Automatically expose new Zigbee devices, exposed as a `/lights` resource (and, optionally, additional `/lights` and `/sensors` resources.
 `autoExpose.schedules` | boolean | `false` | Automatically expose new schedules, exposed as a `/schedules` resource.<br>_Not yet implemented._
 `autoExpose.sensors` | boolean | `true` | Automatically expose new Zigbee or virtual devices, exposed as a `/sensors` resource (and, optionally, additional `/sensors` resources).
+`brightnessAdjustment` | integer | `100` | Adjustment factor, in %, for brightness for adaptive lighting.<br>Between `10` and `100`.
 `expose` | boolean | `true` | Expose gateway.<br>When set, Homebridge deCONZ connects to the gateway, tries to obtain an API key, and, on success, exposes devices according to the `autoExpose` settings.<br>When cleared, Homebridge deCONZ un-exposes all accessories corresponding to devices on the gateway, resets the gateway and device run-time settings to their defaults, deletes the API key, and disconnects from the gateway.
 `heartrate` | integer | `30` | Rate, in seconds, at which Homebridge deCONZ polls the deCONZ gateway.<br>Between `1` and `60`.
 `logLevel` | integer | `2` | Log level for the _Gateway_ accessory.<br>See [Log Messages](https://github.com/ebaauw/homebridge-lib/wiki/Log-Messages) for details.
@@ -132,6 +133,7 @@ $ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7  | json
       "schedules": false,
       "sensors": true
     },
+    "brightnessAdjustment": 100,
     "expose": true,
     "heartrate": 30,
     "logLevel": 1,
@@ -362,7 +364,8 @@ Key | Type | Default | Description
 `expose` | boolean | `true` | Accessory is exposed by Homebridge deCONZ.<br>When cleared, Homebridge deCONZ un-exposes the accessory, and resets the device run-time settings to their defaults.
 `logLevel` | integer | | Log level for the accessory, between `0` and `3`.<br>See [Log Messages](https://github.com/ebaauw/homebridge-lib/wiki/Log-Messages) for details.<br>The default is the `logLevel` setting of the _Gateway_ accessory.
 `lowBatteryThreshold` | integer | `20` | The threshold for _Status Low Battery Status_, between 0 and 100.<br>For battery-powered Zigbee devices.
-`offset`| integer | `0` | The offset, in 0.01°C, for _Temperature_
+`offset`| integer | `0` | The offset, in 0.01°C, for _Temperature_.<br>_Not yet implemented._
+`venetianBlind` | boolean | `false` | Device is a Venetian Blind.<br>When set, _Close Upwards_ is added to the _Window Covering_ service, and the device position [100% (open), ..., 50%, ... 0% (closed)] is mapped to [0% (closed down), ..., 100% (open), ..., 0% (closed up)]
 
 ### Example
 ```
