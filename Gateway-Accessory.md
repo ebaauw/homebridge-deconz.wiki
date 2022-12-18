@@ -7,7 +7,7 @@ The gateway accessory carries the following HomeKit services:
 
 Service | Description
 -- | --
-_Gateway_* | Primary service for the gateway settings.
+_Gateway_* | Primary service for the gateway.
 _Stateless Programmable Switch_ | Button with _Single Press_, _Double Press_ and _Long Press_ actions.<br>This service is added, because Apple's Home app doesn't show the _Favourite_ setting on _Not Supported_ accessories.
 
 *) Note that Apple's Home app does not support custom services.
