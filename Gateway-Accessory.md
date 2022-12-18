@@ -30,3 +30,13 @@ The _Stateless Programmable Switch_ service carries the following HomeKit charac
 Characteristic | RW | Description
 -- | -- | --
 _Programmable Switch Event_ | | Fires a _Single Press_ once a minute, a _Double Press_ once an hour, and a _Long Press_ once a day.
+
+## Dynamic Settings
+
+Key | Type | Default | Description
+-- | -- | -- | --
+`autoExpose` | object | | Auto-expose new (virtual) devices, exposed by the deCONZ REST API.
+`autoExpose.groups` | boolean | `false` | Auto-expose new Zigbee groups, exposed through a `/groups` resource.
+`autoExpose.lights` | boolean | `true` | Auto-expose new Zigbee devices exposed through a `/lights` resources (and, optionally, additional `/lights` and `/sensors` resources).
+`autoExpose.schdules | boolean | `false` | Auto-expose new schudules, exposed through a `/schedules` resource.
+`autoExpose.sensors` | boolean | `true` | Auto-expose new Zigbee or virtual devices, exposed through a `/sensors` resource (and, optionally additional `/sensors` resources).
