@@ -100,6 +100,7 @@ Key | Type | Description
 `id` | string | The ID of the gateway.<br>Homebridge deCONZ exposes this as the _Serial Number_ of the _Gateway_ accessory.
 `settings` | object | The run-time settings for the gateway.
 
+### Settings
 Homebridge deCONZ provides the following run-time settings per deCONZ gateway:
 Key | Type | Default | Description
 -- | -- | -- | --
@@ -243,6 +244,7 @@ Key | Type | Description
 `type` | strings | The type of device, how it is exposed by the deCONZ API: `groups`, `lights`, `schedules`, or `sensors`.
 `zigbee` | boolean | This is a Zigbee device.
 
+### Settings
 Homebridge deCONZ provides the following run-time settings per device:
 Key | Type | Default | Description
 -- | -- | -- | --
@@ -352,6 +354,7 @@ Key | Type | Description
 `type` | strings | The type of the corresponding device, how it is exposed by the deCONZ API: `groups`, `lights`, `schedules`, or `sensors`.
 `zigbee` | boolean | The corresponding device is a Zigbee device.
 
+### Settings
 Homebridge deCONZ provides the following run-time settings per accessory:
 
 Key | Type | Default | Description
