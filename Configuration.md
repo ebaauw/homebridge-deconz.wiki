@@ -1,5 +1,7 @@
 This page provides an overview of the `config.json` parameters used by Homebridge deCONZ.
 
+See [Dynamic Configuration](dynamic-configuration) for an overview of the run-time parameters.
+
 ## 1. Overview
 
 ### 1.1 Common Settings
