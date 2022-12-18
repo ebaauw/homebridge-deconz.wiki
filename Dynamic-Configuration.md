@@ -55,7 +55,7 @@ $ curl -s http://127.0.0.1:61167/ping  | json
 List the deCONZ gateways known to Homebridge deCONZ.
 
 The API responds with a map of gateways by host.
-Each value is another map, with the following info:
+Each gateway is reported using another map, with the following info:
 
 Key | Type | Description
 -- | -- | --
@@ -88,7 +88,7 @@ $ curl -s http://127.0.0.1:61167/gateways  | json
 ```
 
 ## Get Gateway Info
-List the details and current run-time settings of a gateway.
+Get the details and current run-time settings of a gateway.
 
 The API responds with a map with the following info:
 
@@ -108,7 +108,7 @@ Key | Type | Default | Description
 `autoExpose.lights` | boolean | `true` | Automatically expose new Zigbee devices, exposed as a `/lights` resource (and, optionally, additional `/lights` and `/sensors` resources.
 `autoExpose.schedules` | boolean | `false` | Automatically expose new schedules, exposed as a `/schedules` resource.<br>_Not yet implemented._
 `autoExpose.sensors` | boolean | `true` | Automatically expose new Zigbee or virtual devices, exposed as a `/sensors` resource (and, optionally, additional `/sensors` resources).
-`expose` | boolean | `true` | Expose gateway.<br>When set, Homebridge deCONZ connects to the gateway, tries to obtain an API key, and, on success, exposes devices according to the `autoExpose` settings.<br>When cleared, Homebridge deCONZ un-exposes all accessories corresponding to devices on the gateway, resets all settings to their defaults, deletes the API key, and disconnects from the gateway.
+`expose` | boolean | `true` | Expose gateway.<br>When set, Homebridge deCONZ connects to the gateway, tries to obtain an API key, and, on success, exposes devices according to the `autoExpose` settings.<br>When cleared, Homebridge deCONZ un-exposes all accessories corresponding to devices on the gateway, resets the gateway and device run-time settings to their defaults, deletes the API key, and disconnects from the gateway.
 `heartrate` | integer | `30` | Rate, in seconds, at which Homebridge deCONZ polls the deCONZ gateway.<br>Between `1` and `60`.
 `logLevel` | integer | `2` | Log level for the _Gateway_ accessory.<br>See [Log Messages](https://github.com/ebaauw/homebridge-lib/wiki/Log-Messages) for details.
 `periodicEvents` | boolean | `true` | Issue periodic button events on the _Stateless Programmable Switch_ service of the _Gateway_ accessory.
@@ -143,7 +143,7 @@ $ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7  | json
 ```
 
 ## Update Gateway Settings
-Update the run-time settings for the gateway.
+Update the run-time settings for a gateway.
 
 See [Get Gateway Info](#get-gateway-info) for the available settings.
 Multiple settings can be specified in the body; settings not specified are unmodified.
@@ -161,24 +161,36 @@ $ curl -s -X PUT --json '{"logLevel": 1}' http://127.0.0.1:61167/gateways/00212E
 ## List Devices
 List the supported Zigbee and virtual devices on a gateway.
 
+The API responds with a map of devices by device ID.
+Each device is reported using another map, with the following info:
+
+Key | Type | Description
+-- | -- | --
+`expose` | `true` | Device is exposed by Homebridge deCONZ.
+`manufacturer ` | string | The manufacturer of the device, as reported by the deCONZ API.
+`model` | string | The model of the device, as reported by the deCONZ API.
+`name` | string | The name of the device, as set through the deCONZ API.
+`resources` | array | A list the deCONZ API resources for the device.
+`type` | strings | The type of device, how it is exposed by the deCONZ API: `groups`, `lights`, `schedules`, or `sensors`.
+`zigbee` | boolean | This is a Zigbee device.
+
 ### Example
 ```
 $ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices  | json
 {
   "001788010B1CFF75": {
+    "expose": true,
     "manufacturer": "Signify Netherlands B.V.",
     "model": "LCA006",
     "name": "Hue Gamut-C",
     "resources": [
       "/lights/6"
     ],
-    "settings": {
-      "expose": true
-    },
     "type": "lights",
     "zigbee": true
   },
   "001788010BD108D7": {
+    "expose": true,
     "manufacturer": "Signify Netherlands B.V.",
     "model": "SML004",
     "name": "Hue outdoor motion sensor 2022",
@@ -187,35 +199,28 @@ $ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices  | json
       "/sensors/50",
       "/sensors/51"
     ],
-    "settings": {
-      "expose": true
-    },
     "type": "sensors",
     "zigbee": true
   },
   "00212EFFFF03D4A7-G0": {
+    "expose": false,
     "manufacturer": "dresden elektronik",
     "model": "LightGroup",
     "name": "All",
     "resources": [
       "/groups/0"
     ],
-    "settings": {
-      "expose": false
-    },
     "type": "groups",
     "zigbee": false
   },
   "00212EFFFF03D4A7-S1": {
+    "expose": true,
     "manufacturer": "dresden elektronik",
     "model": "Daylight",
     "name": "Daylight",
     "resources": [
       "/sensors/1"
     ],
-    "settings": {
-      "expose": true
-    },
     "type": "sensors",
     "zigbee": false
   }
@@ -223,7 +228,25 @@ $ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices  | json
 ```
 
 ## Get Device Info
-List the details and current run-time settings of a device.
+Get the details and current run-time settings of a device.
+
+The API responds with a map with the following info:
+
+Key | Type | Description
+-- | -- | --
+`id` | `string` | The device ID.
+`manufacturer ` | string | The manufacturer of the device, as reported by the deCONZ API.
+`model` | string | The model of the device, as reported by the deCONZ API.
+`name` | string | The name of the device, as set through the deCONZ API.
+`resources` | array | A list the deCONZ API resources for the device.
+`settings` | object | The run-time settings for the device.
+`type` | strings | The type of device, how it is exposed by the deCONZ API: `groups`, `lights`, `schedules`, or `sensors`.
+`zigbee` | boolean | This is a Zigbee device.
+
+Homebridge deCONZ provides the following run-time settings per device:
+Key | Type | Default | Description
+-- | -- | -- | --
+`expose` | boolean | | Device is exposed by Homebridge deCONZ.<br>When set, Homebridge deCONZ creates an accessory for the device.<br>When cleared, Homebridge deCONZ un-exposes the corresponding accessory and resets the device run-time settings to their defaults.<br>The default for new devices is determined by the `autoExpose` gateway run-time setting.
 
 ### Example
 ```
@@ -247,8 +270,34 @@ $ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices/001788010BD10
 ```
 
 ## Update Device Settings
+Update the run-time settings for a device.
+
+See [Get Device Info](#get-device-info) for the available settings.
+Multiple settings can be specified in the body; settings not specified are unmodified.
+The API responds with a map of changed settings.
+Invalid settings and values cause warning messages in the Homebridge log, but are otherwise ignored.
+
+### Example
+$ curl -s -X PUT --json '{"expose": true}' http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices/001788010BD108D7/settings  | json
+{
+  "expose": true
+}
 
 ## List Accessories
+List the accessories exposed by Homebridge deCONZ, corresponding to devices on a gateway.
+
+The API responds with a map of accessories by accessory ID.
+Each accessory is reported using another map, with the following info:
+
+Key | Type | Description
+-- | -- | --
+`manufacturer ` | string | The manufacturer of the device, as reported by the deCONZ API.<br>Homebridge deCONZ exposes this as the _Manufacturer_ of the accessory.
+`model` | string | The model of the device, as reported by the deCONZ API.<br>Homebridge deCONZ exposes this as the _Model_ of the accessory.
+`name` | string | The name of the device, as set through the deCONZ API.<br>Homebridge deCONZ exposes this as the _Name_ of the accessory.
+`resources` | array | A list the deCONZ API resources for the corresponding device.
+`settings` | object | The run-time settings for the accessory.
+`type` | strings | The type of the corresponding device, how it is exposed by the deCONZ API: `groups`, `lights`, `schedules`, or `sensors`.
+`zigbee` | boolean | The corresponding device is a Zigbee device.
 
 ### Example
 ```
@@ -289,6 +338,28 @@ $ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/accessories  | json
 }
 ```
 ## Get Accessory Info
+Get the details and current run-time settings of an accessory.
+
+The API responds with a map with the following info:
+
+Key | Type | Description
+-- | -- | --
+`id` | `string` | The accessory ID, which is the device ID of the corresponding device.<br>Homebridge deCONZ exposes this as the _Serial Number_ of the accessory.
+`manufacturer ` | string | The manufacturer of the device, as reported by the deCONZ API.<br>Homebridge deCONZ exposes this as the _Manufacturer_ of the accessory.
+`model` | string | The model of the device, as reported by the deCONZ API.<br>Homebridge deCONZ exposes this as the _Model_ of the accessory.
+`name` | string | The name of the device, as set through the deCONZ API.<br>Homebridge deCONZ exposes this as the _Name_ of the accessory.
+`resources` | array | A list the deCONZ API resources for the corresponding device.
+`type` | strings | The type of the corresponding device, how it is exposed by the deCONZ API: `groups`, `lights`, `schedules`, or `sensors`.
+`zigbee` | boolean | The corresponding device is a Zigbee device.
+
+Homebridge deCONZ provides the following run-time settings per accessory:
+
+Key | Type | Default | Description
+-- | -- | -- | --
+`expose` | boolean | `true` | Accessory is exposed by Homebridge deCONZ.<br>When cleared, Homebridge deCONZ un-exposes the accessory, and resets the device run-time settings to their defaults.
+`logLevel` | integer | | Log level for the accessory, between `0` and `3`.<br>See [Log Messages](https://github.com/ebaauw/homebridge-lib/wiki/Log-Messages) for details.<br>The default is the `logLevel` setting of the _Gateway_ accessory.
+`lowBatteryThreshold` | integer | `20` | The threshold for _Status Low Battery Status_, between 0 and 100.<br>For battery-powered Zigbee devices.
+`offset`| integer | `0` | The offset, in 0.01°C, for _Temperature_
 
 ### Example
 ```
