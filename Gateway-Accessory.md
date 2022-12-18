@@ -18,12 +18,8 @@ The custom _Gateway_ service carries the following HomeKit characteristics:
 Characteristic | RW | Description
 -- | -- | --
 _Last Updated_* | r | Shows the last time Homebridge deCONZ polled the gateway.
-_Log Level_* | rw+ | Sets the log level for this gateway.
-_Restart_* | rw+ | Set to _On_ to restart the gateway.<br>Resets to _Off_ automatically, after the gateway has restarted.
-_Search_* | rw+ | Set to _On_ to have the gateway search for new Zigbee devices.<br>Resets to _Off_ automatically, after 120s.
 _Status Active_ | w | Shows whether Homebridge deCONZ is currently connected to the gateway.
 _Transition Time_* | rw | Sets the `transitiontime` for the next light state updates.<br>Resets to 0.4s automatically, 500ms after the first update.
-_Unlock_* | rw+ | Set to _On_ to unlock the gateway, so new API clients can obtain an API key.<br>Resets to _Off_ automatically, after 60s.
 
 *) Note that Apple's Home app does not support custom characteristics.<br>
 +) Note that, except for _Transition Time_, only the owner of the HomeKit home can write these characteristics.
