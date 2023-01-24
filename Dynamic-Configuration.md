@@ -161,6 +161,14 @@ $ curl -s -X PUT --json '{"logLevel": 1}' http://127.0.0.1:61167/gateways/00212E
 }
 ```
 
+Note: not all `curl` versions implement `--json`; notablty the one one Raspberry Pi OS doesn't.  In that case, use `-d` instead:
+```
+$ curl -s -X PUT -d '{"logLevel": 1}' http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/settings  | json
+{
+  "logLevel": 1
+}
+```
+
 ## List Devices
 List the supported Zigbee and virtual devices on a gateway.
 
