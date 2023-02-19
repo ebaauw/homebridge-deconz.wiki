@@ -3,16 +3,17 @@ For this, Homebridge deCONZ provides configuration API.
 This is a REST API, that, for security reasons, is accessible only from the server running Homebridge.
 
 Eventually, Homebridge deCONZ will use the [Homebridge Plugin Custom UI Utils](https://github.com/homebridge/plugin-ui-utils) to provide a configuration user interface, using the configuration API.
+For now, Homebridge deCONZ comes with a command-line tool, [`ui`](#ui-tool), to interact with the configuration API.
 
-For now, you need to use a REST API client, like [Postman](https://www.postman.com/downloads/), to configure Homebridge deCONZ.
+Alternatively, you can use any REST API client, like [Postman](https://www.postman.com/downloads/), to configure Homebridge deCONZ.
 In the examples below, I use `curl`, with the `json` utility included with `homebridge-lib` to format the output for legibility.
-
 ## Configuration API
 The configuration API of Homebridge deCONZ responds to local `http` requests to a random port.
 On startup, Homebridge deCONZ issues a log message with this port:
 ```
 [deCONZ] ui server: listening on http://127.0.0.1:52523/
 ```
+
 The API provides the following end points:
 
 End Point | Method | Path
@@ -412,3 +413,20 @@ $ curl -s -X PUT --json '{"logLevel": 1}' http://127.0.0.1:61167/gateways/00212E
   "logLevel": 1
 }
 ```
+
+## `ui` Tool
+To interact with the configuration API, Homebridge deCONZ includes the `ui` command-line tool.
+Issue `ui -h` for help.
+
+This tool reads `config.json`, to find your Homebridge deCONZ instances.
+Next, it reads `cachedAccessories` for each instance, to retrieve the port on which the configuration API is listening.
+Next, it pings the API, to make sure the Homebridge deCONZ instance is running.
+Finally it issues the API call, as specified by the command-line parameters, and formats the result.
+
+In case `ui` fails to local `config.json`, set the `HOMEBRIDGE_DIR` environment variable to the Homebridge user directory.
+
+In case you have multiple instances of Homebridge deCONZ (running in separate child bridges), `ui` will pick the first one listed in `config.json`.
+To interact with a different instance, specify that instance's `username` to `ui`, using the `-U` or `--username` parameter.
+
+In case a Homebridge deCONZ instance exposes multiple deCONZ gateways, `ui` will pick one at random (the first gateway listed in `cachedAccessories`).
+To interact with a specific gateway, specify that gateway's ID, using the `-G` or `--gateway` parameter.
