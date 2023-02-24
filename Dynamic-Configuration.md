@@ -379,6 +379,7 @@ Key | Type | Default | Description
 `offset`| integer | `0` | The offset, in 0.01°C, for _Temperature_.<br>_Not yet implemented._
 `serviceName` | string | | The name of the HomeKit service used to expose the device.<br>Currently, only `"Light"` and `"Outlet"` are supported for `lights` and `groups` resources.
 `venetianBlind` | boolean | `false` | Device is a Venetian Blind.<br>When set, _Close Upwards_ is added to the _Window Covering_ service, and the device position [100% (open), ..., 50%, ... 0% (closed)] is mapped to [0% (closed down), ..., 100% (open), ..., 0% (closed up)]
+`wallSwitch` | boolean | `false` | Device is a mains-powered device behind a traditional wall switch, which cuts the power to the device.<br>When set, _On_ is reported as false, while the gateway reports the device as unreachable.
 
 ### Example
 ```
