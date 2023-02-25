@@ -424,10 +424,18 @@ Next, it reads `cachedAccessories` for each instance, to retrieve the port on wh
 Next, it pings the API, to make sure the Homebridge deCONZ instance is running.
 Finally it issues the API call, as specified by the command-line parameters, and formats the result.
 
-In case `ui` fails to local `config.json`, set the `HOMEBRIDGE_DIR` environment variable to the Homebridge user directory.
+In case `ui` fails to locate `config.json`, set the `HOMEBRIDGE_DIR` environment variable to the Homebridge user directory.
 
 In case you have multiple instances of Homebridge deCONZ (running in separate child bridges), `ui` will pick the first one listed in `config.json`.
 To interact with a different instance, specify that instance's `username` to `ui`, using the `-U` or `--username` parameter.
 
 In case a Homebridge deCONZ instance exposes multiple deCONZ gateways, `ui` will pick one at random (the first gateway listed in `cachedAccessories`).
 To interact with a specific gateway, specify that gateway's ID, using the `-G` or `--gateway` parameter.
+
+`ui` takes the following commands:
+
+Command | Description
+-- | --
+`ui discover` | Discover UI servers.
+`ui get` _resource_ | Get dynamic settings.
+`ui put` _resource_ _body_ | Update dynamic settings.
