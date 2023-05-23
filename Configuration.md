@@ -20,7 +20,7 @@ Typically, you want to leave these at their default values.
 Key | Default | Description
 --- | ------- | -----------
 `forceHttp` | `false` | Connect to the Phoscon discovery portal and to the NPM registry over plain `http` instead of over `https`.
-`noResponse` | `false` | Report unreachable lights as _No Response_ in HomeKit.
+~~`noResponse`~~ | ~~`false`~~ | ~~Report unreachable lights as _No Response_ in HomeKit.~~<br>Not yet implemented.
 `parallelRequests` | `10` | The number of asynchronous requests Homebridge deCONZ sends in parallel to a deCONZ gateway.  Must be between `1` and `30`.  You might want to decrease this if Homebridge deCONZ reports `ECONNRESET` errors. <br>The default is `10`.
 `timeout` | `5` | The time, in seconds, to wait for a response from a deCONZ gateway (or the Phoscon discovery portal or UPnP discovery).  Must be between `5` and `30`. <br>You might want to increase this if Homebridge deCONZ reports `ETIMEDOUT` or `ESOCKETTIMEDOUT` errors.
 `waitTimePut` | `50` | The time, in milliseconds, to wait after sending a PUT request to a light, before sending the next PUT request.
