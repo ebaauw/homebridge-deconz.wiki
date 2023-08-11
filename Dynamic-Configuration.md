@@ -1,5 +1,5 @@
 Homebridge deCONZ can be configured at run-time.
-For this, Homebridge deCONZ provides configuration API.
+For this, Homebridge deCONZ provides a configuration API.
 This is a REST API, that, for security reasons, is accessible only from the server running Homebridge.
 
 Eventually, Homebridge deCONZ will use the [Homebridge Plugin Custom UI Utils](https://github.com/homebridge/plugin-ui-utils) to provide a configuration user interface, using the configuration API.
