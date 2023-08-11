@@ -6,12 +6,12 @@ Eventually, Homebridge deCONZ will use the [Homebridge Plugin Custom UI Utils](h
 For now, Homebridge deCONZ comes with a command-line tool, [`ui`](#ui-tool), to interact with the configuration API.
 
 Alternatively, you can use any REST API client, like [Postman](https://www.postman.com/downloads/), to configure Homebridge deCONZ.
-In the examples below, I use `curl`, with the `json` utility included with `homebridge-lib` to format the output for legibility.
+
 ## Configuration API
 The configuration API of Homebridge deCONZ responds to local `http` requests to a random port.
 On startup, Homebridge deCONZ issues a log message with this port:
 ```
-[deCONZ] ui server: listening on http://127.0.0.1:52523/
+[deCONZ] ui server: listening on http://127.0.0.1:65376/
 ```
 
 The API provides the following end points:
@@ -41,6 +41,31 @@ For virtual devices, this is the Zigbee mac address of the RaspBee or ConBee, su
 _AccessoryID_ is the `id` of the device corresponding to the accessory, as returned by [List Accessories](#list-accessories).
 Homebridge deCONZ exposes this as the _Serial Number_ of the accessory.
 
+## `ui` Tool
+To interact with the configuration API, Homebridge deCONZ includes the `ui` command-line tool.
+Issue `ui -h` for help.
+
+This tool reads `config.json`, to find your Homebridge deCONZ instances.
+Next, it reads `cachedAccessories` for each instance, to retrieve the port on which the configuration API is listening.
+Next, it pings the API, to make sure the Homebridge deCONZ instance is running.
+Finally it issues the API call, as specified by the command-line parameters, and formats the result.
+
+In case `ui` fails to locate `config.json`, set the `HOMEBRIDGE_DIR` environment variable to the Homebridge user directory.
+
+In case you have multiple instances of Homebridge deCONZ (running in separate child bridges), `ui` will pick the first one listed in `config.json`.
+To interact with a different instance, specify that instance's `username` to `ui`, using the `-U` or `--username` parameter.
+
+In case a Homebridge deCONZ instance exposes multiple deCONZ gateways, `ui` will pick one at random (the first gateway listed in `cachedAccessories`).
+To interact with a specific gateway, specify that gateway's ID, using the `-G` or `--gateway` parameter.
+
+`ui` takes the following commands:
+
+Command | Description
+-- | --
+`ui discover` | Discover UI servers.
+`ui get` _resource_ | Get dynamic settings.
+`ui put` _resource_ _body_ | Update dynamic settings.
+
 ## Ping
 Check whether the configuration API can be reached.
 
@@ -48,7 +73,7 @@ If it can be reached, the API responds with `"pong"`.
 
 ### Example
 ```
-$ curl -s http://127.0.0.1:61167/ping  | json
+$ curl -s http://127.0.0.1:65376/ping | json
 "pong"
 ```
 
@@ -66,7 +91,7 @@ Key | Type | Description
 
 ### Example
 ```
-$ curl -s http://127.0.0.1:61167/gateways  | json
+$ curl -s http://127.0.0.1:65376/gateways | json
 {
   "pi5": {
     "config": {
@@ -80,7 +105,7 @@ $ curl -s http://127.0.0.1:61167/gateways  | json
       "name": "pi5",
       "replacesbridgeid": null,
       "starterkitid": "",
-      "swversion": "2.19.3"
+      "swversion": "2.22.2"
     },
     "host": "pi5",
     "id": "00212EFFFF03D4A7"
@@ -95,22 +120,18 @@ The API responds with a map with the following info:
 
 Key | Type | Description
 -- | -- | --
-`manufacturer ` | string | The manufacturer of the deCONZ gateway, i.e. `dresden elektronik`.<br>Homebridge deCONZ exposes this as the _Manufacturer_ of the _Gateway_ accessory.
-`model` | string | The model of the gateway and coordinator device.<br>Homebridge deCONZ exposes this as the _Model_ of the _Gateway_ accessory.
 `host` | string | The hostname or hostname and port of the deCONZ gateway.
 `id` | string | The ID of the gateway.<br>Homebridge deCONZ exposes this as the _Serial Number_ of the _Gateway_ accessory.
+`manufacturer ` | string | The manufacturer of the deCONZ gateway, i.e. `dresden elektronik`.<br>Homebridge deCONZ exposes this as the _Manufacturer_ of the _Gateway_ accessory.
+`model` | string | The model of the gateway and coordinator device.<br>Homebridge deCONZ exposes this as the _Model_ of the _Gateway_ accessory.
+`name` | string | The name of gateway.
 `settings` | object | The run-time settings for the gateway.
 
 ### Settings
 Homebridge deCONZ provides the following run-time settings per deCONZ gateway:
 Key | Type | Default | Description
 -- | -- | -- | --
-`autoExpose` | object | | Automatically create accessories for new devices on the gateway.<br>Alternatively, new devices can be exposed manually through [Update Device Settings](#update-device-settings).  Automatically exposed accessories can be un-exposed through [Update Accessory Settings](#update-accessory-settings) and [Update Device Settings](#update-device-settings).
-`autoExpose.groups` | boolean | `false` | Automatically expose new Zigbee groups, exposed as a `/groups` resource.
-`autoExpose.lights` | boolean | `true` | Automatically expose new Zigbee devices, exposed as a `/lights` resource (and, optionally, additional `/lights` and `/sensors` resources.
-`autoExpose.schedules` | boolean | `false` | Automatically expose new schedules, exposed as a `/schedules` resource.<br>_Not yet implemented._
-`autoExpose.sensors` | boolean | `true` | Automatically expose new Zigbee or virtual devices, exposed as a `/sensors` resource (and, optionally, additional `/sensors` resources).
-`brightnessAdjustment` | integer | `100` | Adjustment factor, in %, for brightness for adaptive lighting.<br>Between `10` and `100`.
+`brightnessAdjustment` | integer | `100` | For adaptive lighting: the adjustment factor to apply to a light's brightness, before computing the colour temperature. Must be between 10% and 100%.<br>For instance, with a factor of 50% and a brightness of 80%, the colour temperature for 40% brightness will be used.
 `expose` | boolean | `true` | Expose gateway.<br>When set, Homebridge deCONZ connects to the gateway, tries to obtain an API key, and, on success, exposes devices according to the `autoExpose` settings.<br>When cleared, Homebridge deCONZ un-exposes all accessories corresponding to devices on the gateway, resets the gateway and device run-time settings to their defaults, deletes the API key, and disconnects from the gateway.
 `heartrate` | integer | `30` | Rate, in seconds, at which Homebridge deCONZ polls the deCONZ gateway.<br>Between `1` and `60`.
 `logLevel` | integer | `2` | Log level for the _Gateway_ accessory.<br>See [Log Messages](https://github.com/ebaauw/homebridge-lib/wiki/Log-Messages) for details.
@@ -121,21 +142,17 @@ Key | Type | Default | Description
 
 ### Example
 ```
-$ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7  | json
+$ ui get /
 {
+  "host": "pi5",
   "id": "00212EFFFF03D4A7",
   "manufacturer": "dresden elektronik",
   "model": "deCONZ / ConBee II",
   "name": "pi5",
   "settings": {
-    "autoExpose": {
-      "groups": false,
-      "lights": true,
-      "schedules": false,
-      "sensors": true
-    },
     "brightnessAdjustment": 100,
     "expose": true,
+    "exposeSchedules": false,
     "heartrate": 30,
     "logLevel": 1,
     "periodicEvents": true,
@@ -144,6 +161,10 @@ $ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7  | json
     "unlock": false
   }
 }
+```
+This is equivalent to:
+```
+$ curl -s http://127.0.0.1:65376/gateways/00212EFFFF03D4A7  | json
 ```
 
 ## Update Gateway Settings
@@ -156,18 +177,19 @@ Invalid settings and values cause warning messages in the Homebridge log, but ar
 
 ### Example
 ```
-$ curl -s -X PUT --json '{"logLevel": 1}' http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/settings  | json
+$ ui -D put / '{"logLevel": 1}'
 {
   "logLevel": 1
 }
+```
+This is equivalent to:
+```
+$ curl -s -X PUT --json '{"logLevel": 1}' http://127.0.0.1:65376/gateways/00212EFFFF03D4A7/settings  | json
 ```
 
 Note: not all `curl` versions implement `--json`; notably the one one Raspberry Pi OS doesn't.  In that case, use `-d` instead:
 ```
-$ curl -s -X PUT -d '{"logLevel": 1}' http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/settings  | json
-{
-  "logLevel": 1
-}
+$ curl -s -X PUT -d '{"logLevel": 1}' http://127.0.0.1:65376/gateways/00212EFFFF03D4A7/settings  | json
 ```
 
 ## List Devices
@@ -188,7 +210,7 @@ Key | Type | Description
 
 ### Example
 ```
-$ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices  | json
+$ ui get /devices
 {
   "001788010B1CFF75": {
     "expose": true,
@@ -207,9 +229,9 @@ $ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices  | json
     "model": "SML004",
     "name": "Hue outdoor motion sensor 2022",
     "resources": [
-      "/sensors/49",
-      "/sensors/50",
-      "/sensors/51"
+      "/sensors/31",
+      "/sensors/32",
+      "/sensors/33"
     ],
     "type": "sensors",
     "zigbee": true
@@ -226,7 +248,7 @@ $ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices  | json
     "zigbee": false
   },
   "00212EFFFF03D4A7-S1": {
-    "expose": true,
+    "expose": false,
     "manufacturer": "dresden elektronik",
     "model": "Daylight",
     "name": "Daylight",
@@ -237,6 +259,10 @@ $ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices  | json
     "zigbee": false
   }
 }
+```
+This is equivalent to:
+```
+$ curl -s http://127.0.0.1:65376/gateways/00212EFFFF03D4A7/devices  | json
 ```
 
 ## Get Device Info
@@ -263,7 +289,7 @@ Key | Type | Default | Description
 
 ### Example
 ```
-$ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices/001788010BD108D7  | json
+$ ui get /devices/001788010BD108D7
 {
   "id": "001788010BD108D7",
   "manufacturer": "Signify Netherlands B.V.",
@@ -281,6 +307,10 @@ $ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices/001788010BD10
   "zigbee": true
 }
 ```
+This is equivalent to:
+```
+$ curl -s http://127.0.0.1:65376/gateways/00212EFFFF03D4A7/devices/001788010BD108D7  | json
+```
 
 ## Update Device Settings
 Update the run-time settings for a device.
@@ -291,10 +321,14 @@ The API responds with a map of changed settings.
 Invalid settings and values cause warning messages in the Homebridge log, but are otherwise ignored.
 
 ### Example
-$ curl -s -X PUT --json '{"expose": true}' http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/devices/001788010BD108D7/settings  | json
+$ ui put /devices/001788010BD108D7 '{"expose": true}'
 {
   "expose": true
 }
+This is equivalent to:
+```
+$ curl -s -X PUT --json '{"expose": true}' http://127.0.0.1:65376/gateways/00212EFFFF03D4A7/devices/001788010BD108D7/settings  | json
+```
 
 ## List Accessories
 List the accessories exposed by Homebridge deCONZ, corresponding to devices on a gateway.
@@ -314,7 +348,7 @@ Key | Type | Description
 
 ### Example
 ```
-$ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/accessories  | json
+$ ui get /accessories
 {
   "001788010B1CFF75": {
     "manufacturer": "Signify Netherlands B.V.",
@@ -331,25 +365,20 @@ $ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/accessories  | json
     "model": "SML004",
     "name": "Hue outdoor motion sensor 2022",
     "resources": [
-      "/sensors/49",
-      "/sensors/50",
-      "/sensors/51"
+      "/sensors/31",
+      "/sensors/32",
+      "/sensors/33"
     ],
     "type": "sensors",
     "zigbee": true
-  },
-  "00212EFFFF03D4A7-S1": {
-    "manufacturer": "dresden elektronik",
-    "model": "Daylight",
-    "name": "Daylight",
-    "resources": [
-      "/sensors/1"
-    ],
-    "type": "sensors",
-    "zigbee": false
   }
 }
 ```
+This is equivalent to:
+```
+$ curl -s http://127.0.0.1:65376/gateways/00212EFFFF03D4A7/accessories  | json
+```
+
 ## Get Accessory Info
 Get the details and current run-time settings of an accessory.
 
@@ -362,6 +391,7 @@ Key | Type | Description
 `model` | string | The model of the device, as reported by the deCONZ API.<br>Homebridge deCONZ exposes this as the _Model_ of the accessory.
 `name` | string | The name of the device, as set through the deCONZ API.<br>Homebridge deCONZ exposes this as the _Name_ of the accessory.
 `resources` | array | A list the deCONZ API resources for the corresponding device.
+`settings` | object | The run-time settings for the accessory.
 `type` | strings | The type of the corresponding device, how it is exposed by the deCONZ API: `groups`, `lights`, `schedules`, or `sensors`.
 `zigbee` | boolean | The corresponding device is a Zigbee device.
 
@@ -383,59 +413,41 @@ Key | Type | Default | Description
 
 ### Example
 ```
-$ curl -s http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/accessories/001788010BD108D7  | json
+$ ui get /accessories/001788010BD108D7
 {
   "id": "001788010BD108D7",
   "manufacturer": "Signify Netherlands B.V.",
   "model": "SML004",
   "name": "Hue outdoor motion sensor 2022",
   "resources": [
-    "/sensors/49",
-    "/sensors/50",
-    "/sensors/51"
+    "/sensors/31",
+    "/sensors/32",
+    "/sensors/33"
   ],
   "settings": {
     "expose": true,
     "logLevel": 1,
-    "lowBatteryThreshold": 20,
-    "offset": 0
+    "lowBatteryThreshold": 20
   },
   "type": "sensors",
   "zigbee": true
 }
+```
+This is equivalent to:
+```
+$ curl -s http://127.0.0.1:65376/gateways/00212EFFFF03D4A7/accessories/001788010BD108D7  | json
 ```
 
 ## Update Accessory Settings
 
 ### Example
 ```
-$ curl -s -X PUT --json '{"logLevel": 1}' http://127.0.0.1:61167/gateways/00212EFFFF03D4A7/accessories/001788010BD108D7/settings  | json
+$ ui put /accessories/001788010BD108D7 '{"logLevel": 1}'
 {
   "logLevel": 1
 }
 ```
-
-## `ui` Tool
-To interact with the configuration API, Homebridge deCONZ includes the `ui` command-line tool.
-Issue `ui -h` for help.
-
-This tool reads `config.json`, to find your Homebridge deCONZ instances.
-Next, it reads `cachedAccessories` for each instance, to retrieve the port on which the configuration API is listening.
-Next, it pings the API, to make sure the Homebridge deCONZ instance is running.
-Finally it issues the API call, as specified by the command-line parameters, and formats the result.
-
-In case `ui` fails to locate `config.json`, set the `HOMEBRIDGE_DIR` environment variable to the Homebridge user directory.
-
-In case you have multiple instances of Homebridge deCONZ (running in separate child bridges), `ui` will pick the first one listed in `config.json`.
-To interact with a different instance, specify that instance's `username` to `ui`, using the `-U` or `--username` parameter.
-
-In case a Homebridge deCONZ instance exposes multiple deCONZ gateways, `ui` will pick one at random (the first gateway listed in `cachedAccessories`).
-To interact with a specific gateway, specify that gateway's ID, using the `-G` or `--gateway` parameter.
-
-`ui` takes the following commands:
-
-Command | Description
--- | --
-`ui discover` | Discover UI servers.
-`ui get` _resource_ | Get dynamic settings.
-`ui put` _resource_ _body_ | Update dynamic settings.
+This is equivalent to:
+```
+$ curl -s -X PUT --json '{"logLevel": 1}' http://127.0.0.1:65376/gateways/00212EFFFF03D4A7/accessories/001788010BD108D7/settings  | json
+```
