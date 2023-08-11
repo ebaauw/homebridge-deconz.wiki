@@ -5,7 +5,7 @@ This is a REST API, that, for security reasons, is accessible only from the serv
 Eventually, Homebridge deCONZ will use the [Homebridge Plugin Custom UI Utils](https://github.com/homebridge/plugin-ui-utils) to provide a configuration user interface, using the configuration API.
 For now, Homebridge deCONZ comes with a command-line tool, [`ui`](#ui-tool), to interact with the configuration API.
 
-Alternatively, you can use any REST API client, like [Postman](https://www.postman.com/downloads/), to configure Homebridge deCONZ.
+Alternatively, you can use any REST API client, like [Postman](https://www.postman.com/downloads/), or even `curl` to configure Homebridge deCONZ.
 
 ## Configuration API
 The configuration API of Homebridge deCONZ responds to local `http` requests to a random port.
