@@ -407,7 +407,7 @@ Key | Type | Default | Description
 `logLevel` | integer | | Log level for the accessory, between `0` and `3`.<br>See [Log Messages](https://github.com/ebaauw/homebridge-lib/wiki/Log-Messages) for details.<br>The default is the `logLevel` setting of the _Gateway_ accessory.
 `lowBatteryThreshold` | integer | `20` | The threshold for _Status Low Battery Status_, between 0 and 100.<br>For battery-powered Zigbee devices.
 `offset`| integer | `0` | The offset, in 0.01°C, for _Temperature_.<br>_Not yet implemented._
-`serviceName` | string | | The name of the HomeKit service used to expose the device.<br>Currently, only `"Light"` and `"Outlet"` are supported for `lights` and `groups` resources.
+`serviceName` | string | | The name of the HomeKit service used to expose the device.<br>Currently, only `"Light"`, `"Outlet"`, and `"Switch"` are supported for `lights` and `groups` resources.
 `venetianBlind` | boolean | `false` | Device is a Venetian Blind.<br>When set, _Close Upwards_ is added to the _Window Covering_ service, and the device position [100% (open), ..., 50%, ... 0% (closed)] is mapped to [0% (closed down), ..., 100% (open), ..., 0% (closed up)]
 `wallSwitch` | boolean | `false` | Device is a mains-powered device behind a traditional wall switch, which cuts the power to the device.<br>When set, _On_ is reported as false, while the gateway reports the device as unreachable.<br>Note that it is not recommended to cut power to Zigbee devices.  It might take a considerable time after cutting power, before the gateway marks the device as unreachable. The gateway might report the device as unreachable even when it is powered.
 
