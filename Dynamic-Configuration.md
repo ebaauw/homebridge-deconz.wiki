@@ -91,7 +91,7 @@ Key | Type | Description
 
 ### Example
 ```
-$ curl -s http://127.0.0.1:65376/gateways | json
+$ ui get /gateways
 {
   "pi5": {
     "config": {
@@ -111,6 +111,10 @@ $ curl -s http://127.0.0.1:65376/gateways | json
     "id": "00212EFFFF03D4A7"
   }
 }
+```
+This is equivalent to:
+```
+$ curl -s http://127.0.0.1:65376/gateways | json
 ```
 
 ## Get Gateway Info
