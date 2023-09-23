@@ -131,6 +131,7 @@ Key | Type | Description
 Homebridge deCONZ provides the following run-time settings per deCONZ gateway:
 Key | Type | Default | Description
 -- | -- | -- | --
+`autoExpose` | boolean | `true` | Automatically expose new Zigbee devices, as they are added to deCONZ.<br>Expose all Zigbee devices when gateway is first exposed.
 `brightnessAdjustment` | integer | `100` | For adaptive lighting: the adjustment factor to apply to a light's brightness, before computing the colour temperature. Must be between 10% and 100%.<br>For instance, with a factor of 50% and a brightness of 80%, the colour temperature for 40% brightness will be used.
 `expose` | boolean | `true` | Expose gateway.<br>When set, Homebridge deCONZ connects to the gateway, tries to obtain an API key, and, on success, exposes devices according to the `autoExpose` settings.<br>When cleared, Homebridge deCONZ un-exposes all accessories corresponding to devices on the gateway, resets the gateway and device run-time settings to their defaults, deletes the API key, and disconnects from the gateway.
 `heartrate` | integer | `30` | Rate, in seconds, at which Homebridge deCONZ polls the deCONZ gateway.<br>Between `1` and `60`.
@@ -150,6 +151,7 @@ $ ui get /
   "model": "deCONZ / ConBee II",
   "name": "pi5",
   "settings": {
+    "autoExpose": true,
     "brightnessAdjustment": 100,
     "expose": true,
     "exposeSchedules": false,
