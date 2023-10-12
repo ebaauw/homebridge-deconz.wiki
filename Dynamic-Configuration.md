@@ -327,10 +327,12 @@ The API responds with a map of changed settings.
 Invalid settings and values cause warning messages in the Homebridge log, but are otherwise ignored.
 
 ### Example
+```
 $ ui put /devices/001788010BD108D7 '{"expose": true}'
 {
   "expose": true
 }
+```
 This is equivalent to:
 ```
 $ curl -s -X PUT --json '{"expose": true}' http://127.0.0.1:65376/gateways/00212EFFFF03D4A7/devices/001788010BD108D7/settings  | json
