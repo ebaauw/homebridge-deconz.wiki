@@ -183,7 +183,7 @@ Invalid settings and values cause warning messages in the Homebridge log, but ar
 
 ### Example
 ```
-$ ui -D put / '{"logLevel": 1}'
+$ ui put / '{"logLevel": 1}'
 {
   "logLevel": 1
 }
