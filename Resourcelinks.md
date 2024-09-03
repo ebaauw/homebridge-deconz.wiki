@@ -32,7 +32,7 @@ Homebridge Hue recognises the following types of resource links:
 Type | Resources | Description
 ---- | --------- | -----------
 `blacklist` | `/lights`<br>`/sensors`<br> | Blacklist of resources **not** to expose.<br>Multiple `blacklist` resource links can be used; Homebridge deCONZ combines these into a single blacklist.
-`splitdevice` | `/lights`<br>`/sensors` | Lights and/or sensors to expose as separate accessory.<br>For wired in-wall switches with multiple gangs controlling lights in different rooms, or for multi-zone presence sensors with zones in different rooms.<br>Multiple `splitdevice` resource links can be used.
+`splitdevice` | `/lights`<br>`/sensors` | Resources to expose as separate accessory.<br>For wired in-wall switches with multiple gangs controlling lights in different rooms, or for multi-zone presence sensors with zones in different rooms.<br>Multiple `splitdevice` resource links can be used.
 
 ## Maintaining Resource Links
 
