@@ -46,6 +46,103 @@ You cannot add or remove a single entry from `links`;
 - To delete a resource link, do a DELETE of `/resourcelinks/`_id_.
 
 ## Examples
+For this example, I'll be using a MZCozy four-gang relay, which deCONZ exposes as four `/lights` resources:
+```json
+{
+  "8": {
+    "config": {
+      "groups": [],
+      "on": {
+        "startup": "previous"
+      }
+    },
+    "etag": "cd0767cf690ba47ef5732ea697af3c08",
+    "hascolor": false,
+    "lastannounced": null,
+    "lastseen": "2024-09-04T08:06Z",
+    "manufacturername": "_TZ3000_u3oupgdy",
+    "modelid": "TS0004",
+    "name": "MHCozy",
+    "productid": "ZG-005-RF",
+    "state": {
+      "on": false,
+      "reachable": false
+    },
+    "swversion": "1.1.0",
+    "type": "On/Off output",
+    "uniqueid": "a4:c1:38:22:67:96:ec:15-01"
+  },
+  "20": {
+    "config": {
+      "groups": [],
+      "on": {
+        "startup": "previous"
+      }
+    },
+    "etag": "b82428f8098e810f314351f736e1ebca",
+    "hascolor": false,
+    "lastannounced": null,
+    "lastseen": "2024-09-04T08:06Z",
+    "manufacturername": "_TZ3000_u3oupgdy",
+    "modelid": "TS0004",
+    "name": "MHCozy",
+    "productid": "ZG-005-RF",
+    "state": {
+      "on": false,
+      "reachable": false
+    },
+    "swversion": "1.1.0",
+    "type": "On/Off output",
+    "uniqueid": "a4:c1:38:22:67:96:ec:15-02"
+  },
+  "21": {
+    "config": {
+      "groups": [],
+      "on": {
+        "startup": "previous"
+      }
+    },
+    "etag": "b82428f8098e810f314351f736e1ebca",
+    "hascolor": false,
+    "lastannounced": null,
+    "lastseen": "2024-09-04T08:06Z",
+    "manufacturername": "_TZ3000_u3oupgdy",
+    "modelid": "TS0004",
+    "name": "MHCozy",
+    "productid": "ZG-005-RF",
+    "state": {
+      "on": false,
+      "reachable": false
+    },
+    "swversion": "1.1.0",
+    "type": "On/Off output",
+    "uniqueid": "a4:c1:38:22:67:96:ec:15-03"
+  },
+  "22": {
+    "config": {
+      "groups": [],
+      "on": {
+        "startup": "previous"
+      }
+    },
+    "etag": "b82428f8098e810f314351f736e1ebca",
+    "hascolor": false,
+    "lastannounced": null,
+    "lastseen": "2024-09-04T08:06Z",
+    "manufacturername": "_TZ3000_u3oupgdy",
+    "modelid": "TS0004",
+    "name": "MHCozy",
+    "productid": "ZG-005-RF",
+    "state": {
+      "on": false,
+      "reachable": false
+    },
+    "swversion": "1.1.0",
+    "type": "On/Off output",
+    "uniqueid": "a4:c1:38:22:67:96:ec:15-04"
+  }
+}
+```
 
 ### Blacklist
 If you have a dual-gang wired in-wall switch but use only one output, you might want to blacklist the resource corresponding to the unused output (e.g. `/lights/10`. To do this, create the following `resourcelink`:
