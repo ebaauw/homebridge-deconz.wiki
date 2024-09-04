@@ -2,7 +2,7 @@
 
 A resource link is a type of resource on the deCONZ gateway.
 Resource links are maintained using the [deCONZ REST API](https://dresden-elektronik.github.io/deconz-rest-doc/),
-through the `/resourcelinks` endpoint.
+through the `/resourcelinks` endpoint (which, unfortunately is still missing from the documentation).
 
 As the name suggests, a resource link contains a list of links to other resources.
 The deCONZ gateway doesn't do anything with resource links,
