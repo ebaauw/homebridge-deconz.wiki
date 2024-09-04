@@ -46,7 +46,7 @@ You cannot add or remove a single entry from `links`;
 - To delete a resource link, do a DELETE of `/resourcelinks/`_id_.
 
 ## Examples
-For this example, I'll be using a MZCozy four-gang relay, which deCONZ exposes as four `/lights` resources:
+For this example, I'll be using a MZCozy ZG-005-RF relay with four outputs, which deCONZ exposes as four `/lights` resources:
 ```
 $ deconz get /lights
 {
@@ -144,7 +144,7 @@ $ deconz get /lights
   }
 }
 ```
-Normally Homebridge deCONZ sees this as a single device, which is exposed to HomeKit as a single accessory with four _Outlet_ services:
+Normally Homebridge deCONZ sees this as a single device.
 ```
 $ ui get /devices/a4:c1:38:22:67:96:ec:15
 {
@@ -164,6 +164,9 @@ $ ui get /devices/a4:c1:38:22:67:96:ec:15
   "type": "lights",
   "zigbee": true
 }
+```
+This device is exposed to HomeKit as a single accessory with four _Outlet_ services:
+```
 $ ui get /accessories/a4:c1:38:22:67:96:ec:15
 {
   "id": "A4C138226796EC15",
@@ -187,41 +190,87 @@ $ ui get /accessories/a4:c1:38:22:67:96:ec:15
 }
 ```
 ### Blacklist
-If you have a dual-gang wired in-wall switch but use only one output, you might want to blacklist the resource corresponding to the unused output (e.g. `/lights/10`. To do this, create the following `resourcelink`:
+Suppose I'm only using the first two outputs of the MHCozy.
+Consequently, I want to suppress the _Outlet_ services for the unused outputs.
+To do this, let's create the following `resourcelink`:
 ```
 $ deconz post /resourcelinks '{
   "name": "homebridge-deconz",
   "classid": 1,
   "description": "blacklist",
   "links": [
-    "/lights/10"
+    "/lights/21",
+    "/lights/22"
   ],
   "recycle": false
 }'
-"3"
-$ deconz get /resourcelinks/3
+"2"
+$ deconz get /resourcelinks/2
 {
   "classid": 1,
   "description": "blacklist",
   "links": [
-    "/lights/10"
+    "/lights/21",
+    "/lights/22"
   ],
   "name": "homebridge-deconz",
-  "owner": "**********",
+  "owner": "0FF58F7C06",
   "recycle": false,
   "type": "Link"
 }
 ```
-
+After this, Homebridge deCONZ simply ignores the two resources, seeing a device with only two resources.
+```
+$ ui get /devices/a4:c1:38:22:67:96:ec:15
+{
+  "id": "A4C138226796EC15",
+  "manufacturer": "_TZ3000_u3oupgdy",
+  "model": "TS0004",
+  "name": "MHCozy",
+  "resources": [
+    "/lights/8",
+    "/lights/20"
+  ],
+  "settings": {
+    "expose": true
+  },
+  "type": "lights",
+  "zigbee": true
+}
+```
+This device is exposed as a single accessory, now with only two _Outlet_ services:
+```
+$ ui get /accessories/a4:c1:38:22:67:96:ec:15
+{
+  "id": "A4C138226796EC15",
+  "manufacturer": "_TZ3000_u3oupgdy",
+  "model": "TS0004",
+  "name": "MHCozy",
+  "resources": [
+    "/lights/8",
+    "/lights/20"
+  ],
+  "settings": {
+    "expose": true,
+    "logLevel": 1,
+    "serviceName": "Outlet",
+    "wallSwitch": false
+  },
+  "type": "lights",
+  "zigbee": true
+}
+```
 ### Split Device
-If you have a dual-gang wired in-wall switch where the second output controls the light in a different room, you might want to expose the second output as a separate accessory.  To do this, create the following `resourcelink`:
+Now suppose the first two outputs are wired to dumb lights, but these lights are in different rooms.
+Because HomeKit sees only a single accessory, both _Outlet_ services are in one and the same room.
+To change this, let's split off the resource corresponding to the second output, using a `splitdevice` resource link:
 ```
 $ deconz post /resourcelinks '{
   "name": "homebridge-deconz",
   "classid": 1,
   "description": "splitdevice",
   "links": [
-    "/lights/10"
+    "/lights/20"
   ],
   "recycle": false
 }'
@@ -231,11 +280,84 @@ $ deconz get /resourcelinks/4
   "classid": 1,
   "description": "splitdevice",
   "links": [
-    "/lights/10"
+    "/lights/20"
   ],
   "name": "homebridge-deconz",
-  "owner": "**********",
+  "owner": "0FF58F7C06",
   "recycle": false,
   "type": "Link"
 }
 ```
+Now, Homebridge deCONZ sees two devices, each with one resource.
+```
+$ ui get /devices/a4:c1:38:22:67:96:ec:15
+{
+  "id": "A4C138226796EC15",
+  "manufacturer": "_TZ3000_u3oupgdy",
+  "model": "TS0004",
+  "name": "MHCozy",
+  "resources": [
+    "/lights/8"
+  ],
+  "settings": {
+    "expose": true
+  },
+  "type": "lights",
+  "zigbee": true
+}
+$ ui get /devices/a4:c1:38:22:67:96:ec:15-02
+{
+  "id": "A4C138226796EC15-02",
+  "manufacturer": "_TZ3000_u3oupgdy",
+  "model": "TS0004",
+  "name": "MHCozy",
+  "resources": [
+    "/lights/20"
+  ],
+  "settings": {
+    "expose": true
+  },
+  "type": "lights",
+  "zigbee": true
+}
+```
+Both are exposed as separate HomeKit accessories:
+```
+$ ui get /accessories/a4:c1:38:22:67:96:ec:15
+{
+  "id": "A4C138226796EC15",
+  "manufacturer": "_TZ3000_u3oupgdy",
+  "model": "TS0004",
+  "name": "MHCozy",
+  "resources": [
+    "/lights/8"
+  ],
+  "settings": {
+    "expose": true,
+    "logLevel": 1,
+    "serviceName": "Outlet",
+    "wallSwitch": false
+  },
+  "type": "lights",
+  "zigbee": true
+}
+$ ui get /accessories/a4:c1:38:22:67:96:ec:15-02
+{
+  "id": "A4C138226796EC15-02",
+  "manufacturer": "_TZ3000_u3oupgdy",
+  "model": "TS0004",
+  "name": "MHCozy",
+  "resources": [
+    "/lights/20"
+  ],
+  "settings": {
+    "expose": true,
+    "logLevel": 1,
+    "serviceName": "Outlet",
+    "wallSwitch": false
+  },
+  "type": "lights",
+  "zigbee": true
+}
+```
+Note that the ID of the device corresponding to the split off resource.
