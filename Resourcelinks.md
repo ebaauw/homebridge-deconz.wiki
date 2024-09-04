@@ -17,7 +17,7 @@ Resource links take precedence over dynamic configuration, changing the way dyna
 
 Homebridge deCONZ uses resource links to:
 - To specify which resources not to expose (`blacklist`);
-- To split multiple resource for the same device into different accessories (`splitdevice`).
+- To split multiple resources for the same device into different accessories (`splitdevice`).
 
 ## Supported Resource Links
 Homebridge deCONZ recognises resource links with a `name` of `"homebridge-deconz"` and a `description` specifying the type,
