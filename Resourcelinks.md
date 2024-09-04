@@ -164,6 +164,27 @@ $ ui get /devices/a4:c1:38:22:67:96:ec:15
   "type": "lights",
   "zigbee": true
 }
+$ ui get /accessories/a4:c1:38:22:67:96:ec:15
+{
+  "id": "A4C138226796EC15",
+  "manufacturer": "_TZ3000_u3oupgdy",
+  "model": "TS0004",
+  "name": "MHCozy",
+  "resources": [
+    "/lights/8",
+    "/lights/20",
+    "/lights/21",
+    "/lights/22"
+  ],
+  "settings": {
+    "expose": true,
+    "logLevel": 1,
+    "serviceName": "Outlet",
+    "wallSwitch": false
+  },
+  "type": "lights",
+  "zigbee": true
+}
 ```
 ### Blacklist
 If you have a dual-gang wired in-wall switch but use only one output, you might want to blacklist the resource corresponding to the unused output (e.g. `/lights/10`. To do this, create the following `resourcelink`:
