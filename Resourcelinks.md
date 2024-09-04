@@ -321,7 +321,9 @@ $ ui get /devices/a4:c1:38:22:67:96:ec:15-02
   "zigbee": true
 }
 ```
-Both are exposed as separate HomeKit accessories:
+Note that the ID of the device corresponding to the split off resource.
+
+Both devices are exposed as separate HomeKit accessories:
 ```
 $ ui get /accessories/a4:c1:38:22:67:96:ec:15
 {
@@ -360,4 +362,3 @@ $ ui get /accessories/a4:c1:38:22:67:96:ec:15-02
   "zigbee": true
 }
 ```
-Note that the ID of the device corresponding to the split off resource.
