@@ -47,7 +47,8 @@ You cannot add or remove a single entry from `links`;
 
 ## Examples
 For this example, I'll be using a MZCozy four-gang relay, which deCONZ exposes as four `/lights` resources:
-```json
+```
+$ deconz get /lights
 {
   "8": {
     "config": {
@@ -143,7 +144,27 @@ For this example, I'll be using a MZCozy four-gang relay, which deCONZ exposes a
   }
 }
 ```
-
+Normally Homebridge deCONZ sees this as a single device, which is exposed to HomeKit as a single accessory with four _Outlet_ services:
+```
+$ ui get /devices/a4:c1:38:22:67:96:ec:15
+{
+  "id": "A4C138226796EC15",
+  "manufacturer": "_TZ3000_u3oupgdy",
+  "model": "TS0004",
+  "name": "MHCozy",
+  "resources": [
+    "/lights/8",
+    "/lights/20",
+    "/lights/21",
+    "/lights/22"
+  ],
+  "settings": {
+    "expose": true
+  },
+  "type": "lights",
+  "zigbee": true
+}
+```
 ### Blacklist
 If you have a dual-gang wired in-wall switch but use only one output, you might want to blacklist the resource corresponding to the unused output (e.g. `/lights/10`. To do this, create the following `resourcelink`:
 ```
